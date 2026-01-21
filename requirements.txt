@@ -1,0 +1,12 @@
+torch
+vllm
+transformers
+accelerate
+jupyterlab
+ipykernel
+numpy
+scikit-learn
+matplotlib
+langchain
+huggingface_hub
+sentence-transformers
