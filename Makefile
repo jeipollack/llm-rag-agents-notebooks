@@ -21,8 +21,8 @@ TRAINING_ROOT := /sps/training/$(USER)
 HOME_TRAINING := $(HOME)/training
 
 # Set conda directories for workshop
-export CONDA_ENVS_DIRS := $(HOME)/.local/conda/envs
-export CONDA_PKGS_DIRS := $(HOME)/.local/conda/pkgs
+export CONDA_ENVS_DIRS := $(TRAINING_ROOT)/.local/conda/envs
+export CONDA_PKGS_DIRS := $(TRAINING_ROOT)/.local/conda/pkgs
 
 # ============================
 # Targets
@@ -66,7 +66,7 @@ env: bootstrap
 	$(CONDA) tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r && \
 	$(CONDA) create -y -n $(ENV_NAME) python=$(PYTHON_VERSION) -c conda-forge --solver=classic
 	@echo "Installing Python packages..."
-	bash -c "module load conda && source $$(conda info --base)/etc/profile.d/conda.sh && conda activate $(ENV_NAME) && pip install --no-cache-dir -r requirements.txt"
+	bash -c "module load conda  && conda activate $(ENV_NAME) && pip install --no-cache-dir -r requirements.txt"
 	@echo "✅ Environment $(ENV_NAME) created successfully"
 
 

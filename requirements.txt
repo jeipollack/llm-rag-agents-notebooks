@@ -8,6 +8,5 @@ numpy
 scikit-learn
 matplotlib
 langchain
-faiss
 huggingface_hub
 sentence-transformers
