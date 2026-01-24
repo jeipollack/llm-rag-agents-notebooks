@@ -21,20 +21,13 @@ cd devws10_llms_hands_on
 ```
 
 ### Environment setup (recommended)
-We provide a Makefile to simplify setup.
+We have created a conda environment: `rag-env` containing the dependencies required for this workshop. 
 
-1️⃣ **Create the conda environment**
+We just need each participant to register the Jupyter kernel in order to be able to use the environment.
 
-```bash
-module load conda
-make env
-```
+Commands are provided in a `Makefile`.
 
-This will:
-- Create a conda environment (`rag-env`)
-- Install all required Python dependencies
-
-2️⃣ **Register the Jupyter kernel**
+1️⃣ **Register the Jupyter kernel**
 
 ```bash
 make kernel
@@ -44,7 +37,7 @@ You should now see a kernel named: <br>
 
 
 3️⃣ **Start Jupyter**
-Use the standard CC-IN2P3 Jupyter launcher and select the kernel above.
+Use the standard [CC-IN2P3 Jupyter launcher](https://notebook.cc.in2p3.fr/hub/)  and select the kernel above.
 
 ```
 notebooks/
