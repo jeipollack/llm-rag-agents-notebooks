@@ -7,7 +7,7 @@
 ENV_NAME="rag-env"
 
 # Resolve env python dynamically
-ENV_PYTHON="/sps/training/${USER}/.local/conda/envs/${ENV_NAME}/bin/python"
+ENV_PYTHON="/sps/training/.local/conda/envs/${ENV_NAME}/bin/python"
 
 # ---- vLLM / GPU safety settings (CC-IN2P3 tested) ----
 export VLLM_USE_TRITON=0
