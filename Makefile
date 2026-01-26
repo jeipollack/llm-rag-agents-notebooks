@@ -3,7 +3,7 @@
 # ============================
 
 ENV_NAME := rag-env
-PYTHON_VERSION := 3.10
+PYTHON_VERSION := 3.11
 
 KERNEL_NAME := rag-env
 KERNEL_DISPLAY := 🚀 RAG Workshop
