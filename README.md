@@ -13,7 +13,7 @@ You are welcome to fork this repository and adapt the notebooks for your own use
 
 ## Getting started
 
-Log in to SDC-FR and clone the repository:
+Log in to SDC-FR and clone the repository (recommended: **Clone with HTTPS**):
 
 ```bash
 git clone git@gitlab.euclid-sgs.uk:sy-tools/st-ai-agents/devws10_llms_hands_on.git
@@ -36,7 +36,7 @@ You should now see a kernel named: <br>
 > 🚀 RAG Workshop
 
 
-3️⃣ **Start Jupyter**
+2️⃣ **Start Jupyter**
 Use the standard [CC-IN2P3 Jupyter launcher](https://notebook.cc.in2p3.fr/hub/)  and select the kernel above.
 
 ```
@@ -44,8 +44,9 @@ notebooks/
 ├── 00_env_check.ipynb
 ├── 01_llm_basics.ipynb
 ├── 02_embeddings.ipynb
-├── 03_rag_pipeline.ipynb
-├── 04_agent_intro.ipynb
+├── 03_chunking_strategies.ipynb
+├── 04_rag_pipeline.ipynb
+├── 05_agent_intro.ipynb
 images/
 requirements.txt
 Makefile
