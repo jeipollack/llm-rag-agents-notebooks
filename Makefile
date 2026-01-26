@@ -20,11 +20,15 @@ CONDA := conda
 TRAINING_ROOT := /sps/training/
 HOME_TRAINING := $(HOME)/training
 
+# Set conda directories for workshop
+export CONDA_ENVS_DIRS := $(TRAINING_ROOT)/.local/conda/envs
+export CONDA_PKGS_DIRS := $(TRAINING_ROOT)/.local/conda/pkgs
+
 # ============================
 # Targets
 # ============================
 
-.PHONY: help bootstrap kernel reset clean
+.PHONY: help bootstrap setup env kernel reset clean
 
 help:
 	@echo "Available targets:"
@@ -47,6 +51,25 @@ bootstrap:
 	@echo "✅ Bootstrap complete"
 
 
+setup:
+	@echo "Configuring conda to use conda-forge..."
+	module load conda && \
+	conda config --add channels conda-forge && \
+	conda config --set channel_priority strict
+	@echo "✅ Conda configured"
+
+
+env: bootstrap
+	@echo "Creating conda environment: $(ENV_NAME)"
+	module load conda && \
+	$(CONDA) tos accept --override-channels --channel https://repo.anaconda.com/pkgs/main && \
+	$(CONDA) tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r && \
+	$(CONDA) create -y -n $(ENV_NAME) python=$(PYTHON_VERSION) -c conda-forge --solver=classic
+	@echo "Installing Python packages..."
+	bash -c "module load conda  && conda activate $(ENV_NAME) && pip install --no-cache-dir -r requirements.txt"
+	@echo "✅ Environment $(ENV_NAME) created successfully"
+
+
 kernel:
 	@echo "🔧 Installing Jupyter kernel: $(KERNEL_DISPLAY)"
 	mkdir -p $(KERNEL_DIR)
@@ -62,12 +85,14 @@ kernel:
 reset:
 	@echo "♻️ Resetting workshop environment"
 	@echo "This will REMOVE:"
+	@echo "  - Conda env: $(ENV_NAME)"
 	@echo "  - Jupyter kernel: $(KERNEL_NAME)"
 	@echo ""
 	@read -p "Continue? [y/N] " ans; \
 	if [ "$$ans" != "y" ]; then echo "Aborted."; exit 1; fi
 
 	@$(MAKE) clean
+	@$(MAKE) env
 	@$(MAKE) kernel
 
 	@echo "✅ Reset complete"
@@ -75,5 +100,6 @@ reset:
 
 clean:
 	module load conda && \
+	$(CONDA) remove -y -n $(ENV_NAME) --all || true && \
 	jupyter kernelspec remove -f $(KERNEL_NAME) || true
 
