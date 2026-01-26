@@ -1,13 +1,23 @@
-torch
+# --- core numeric stack ---
+# Let torch and other packages handle numpy/scipy versions
+# numpy and scipy removed - let dependencies resolve them
+
+# --- LLM / embeddings ---
 vllm
-transformers
 accelerate
+sentence-transformers
+huggingface_hub
+
+# --- tooling ---
 jupyterlab
+jupyterlab_widgets
 ipykernel
-numpy
-scikit-learn
 matplotlib
+
+# --- langchain ecosystem ---
 langchain
 langchain-text-splitters
-huggingface_hub
-sentence-transformers
+langchain-community
+
+# --- Vector Store ---
+faiss-cpu
