@@ -17,7 +17,7 @@ CONDA := conda
 # Paths
 # ============================
 
-TRAINING_ROOT := /sps/training/
+TRAINING_ROOT := /sps/training/$(USER)
 HOME_TRAINING := $(HOME)/training
 
 # Set conda directories for workshop
@@ -70,7 +70,7 @@ env: bootstrap
 	@echo "✅ Environment $(ENV_NAME) created successfully"
 
 
-kernel:
+kernel: bootstrap
 	@echo "🔧 Installing Jupyter kernel: $(KERNEL_DISPLAY)"
 	mkdir -p $(KERNEL_DIR)
 	cp scripts/jupyter_kernel_launcher.sh $(LAUNCHER)
