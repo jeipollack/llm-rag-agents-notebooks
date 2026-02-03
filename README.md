@@ -19,7 +19,7 @@ First, check your email 📧 to retreive your CC-IN2P3 (SDC-FR) login credential
 Use these credentials to `ssh` into CC-IN2P3 (SDC-FR)3, for example: 
 
 ```bash
-ssh eucliddev1234@cca.in2p3.fr
+ssh -o PubkeyAuthentication=no eucliddev1234@cca.in2p3.fr
 ```
 ℹ️ Replace eucliddev1234 with your actual login name.
 
