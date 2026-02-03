@@ -17,7 +17,7 @@ CONDA := conda
 # Paths
 # ============================
 
-TRAINING_ROOT := /sps/training/
+TRAINING_ROOT := /sps/training/$(USER)
 HOME_TRAINING := $(HOME)/training
 
 # Set conda directories for workshop
