@@ -58,7 +58,6 @@ You should see something similar to the message below: <br>
 2. Log in with your CC-IN2P3 credentials
 3. Select **GPU** (keep remaining default settings)
 4. Once your Jupyter instance has started:
-   - Select the kernel: 🚀 RAG Workshop
    - Click on the `training` directory
    - Navigate to `devws10_llms_hands_on`
 
