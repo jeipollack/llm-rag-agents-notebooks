@@ -45,7 +45,7 @@ cd devws10_llms_hands_on
 cp .env.example .env
 # Edit .env and set:
 #   REPO_PATH=/path/to/repo
-#   CONDA_PREFIX=/sps/euclid/$USER/.local/conda
+#   CONDA_PREFIX=/sps/euclid/Users/$USER/.local/conda
 #   MODEL_CACHE_DIR=/sps/euclid/ST/sgs_ai/huggingface
 #   JUPYTER_SYMLINK=$HOME/llm-workshop  # Makes repo visible in JupyterHub
 
