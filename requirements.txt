@@ -8,16 +8,20 @@ accelerate
 sentence-transformers
 huggingface_hub
 
-# --- tooling ---
-jupyterlab
-jupyterlab_widgets
-ipykernel
-matplotlib
+# --- document processing ---
+pypdf
 
 # --- langchain ecosystem ---
 langchain
 langchain-text-splitters
 langchain-community
 
-# --- Vector Store ---
+# --- vector store ---
 faiss-cpu
+
+# --- development / notebook tooling ---
+jupyterlab
+jupyterlab_widgets
+ipykernel
+ipywidgets
+matplotlib
