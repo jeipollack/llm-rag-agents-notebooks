@@ -1,7 +1,12 @@
 # ============================
+# Load environment configuration
+# ============================
+-include .env
+export
+
+# ============================
 # Configuration
 # ============================
-
 ENV_NAME := rag-env
 PYTHON_VERSION := 3.11
 
@@ -10,65 +15,59 @@ KERNEL_DISPLAY := 🚀 RAG Workshop
 KERNEL_DIR := $(HOME)/.local/share/jupyter/kernels/$(KERNEL_NAME)
 LAUNCHER := $(KERNEL_DIR)/launcher.sh
 LOGO_SRC := images/sgs-rag-logo.png
-
 CONDA := conda
 
 # ============================
-# Paths
+# Paths (override in .env)
 # ============================
+REPO_PATH ?= $(shell pwd)
+CONDA_PREFIX ?= $(HOME)/miniconda3
+MODEL_CACHE_DIR ?= $(HOME)/.cache/huggingface
 
-TRAINING_ROOT := /sps/training/$(USER)
-HOME_TRAINING := $(HOME)/training
+# Optional: symlink for JupyterHub visibility (CC-IN2P3 specific)
+JUPYTER_SYMLINK ?= 
 
-# Set conda directories for workshop
-export CONDA_ENVS_DIRS := $(TRAINING_ROOT)/.local/conda/envs
-export CONDA_PKGS_DIRS := $(TRAINING_ROOT)/.local/conda/pkgs
+# Set conda directories
+export CONDA_ENVS_DIRS := $(CONDA_PREFIX)/envs
+export CONDA_PKGS_DIRS := $(CONDA_PREFIX)/pkgs
+export HF_HOME := $(MODEL_CACHE_DIR)
+export TRANSFORMERS_CACHE := $(MODEL_CACHE_DIR)
 
 # ============================
 # Targets
 # ============================
-
-.PHONY: help bootstrap setup env kernel reset clean
+.PHONY: help setup-symlink env kernel clean
 
 help:
 	@echo "Available targets:"
-	@echo "  make bootstrap - Prepare training workspace (run once)"
-	@echo "  make setup   - Configure conda channels (first time only)"
-	@echo "  make env     - Create conda environment"
-	@echo "  make kernel  - Register Jupyter kernel"
-	@echo "  make clean   - Remove environment and kernel"
+	@echo "  make env           - Create conda environment"
+	@echo "  make kernel        - Register Jupyter kernel"
+	@echo "  make setup-symlink - Create JupyterHub symlink (CC-IN2P3 only)"
+	@echo "  make clean         - Remove environment and kernel"
 
-
-bootstrap:
-	@echo "🔧 Bootstrapping workshop workspace"
-	@mkdir -p $(TRAINING_ROOT)
-	@if [ ! -L $(HOME_TRAINING) ]; then \
-		echo "Creating symlink $(HOME_TRAINING) -> $(TRAINING_ROOT)"; \
-		ln -s $(TRAINING_ROOT) $(HOME_TRAINING); \
-	else \
-		echo "Symlink $(HOME_TRAINING) already exists"; \
+setup-symlink:
+	@if [ -z "$(JUPYTER_SYMLINK)" ]; then \
+		echo "⚠️  JUPYTER_SYMLINK not set in .env - skipping"; \
+		exit 0; \
 	fi
-	@echo "✅ Bootstrap complete"
+	@if [ ! -L $(JUPYTER_SYMLINK) ]; then \
+		echo "Creating symlink $(JUPYTER_SYMLINK) -> $(REPO_PATH)"; \
+		ln -s $(REPO_PATH) $(JUPYTER_SYMLINK); \
+	else \
+		echo "Symlink $(JUPYTER_SYMLINK) already exists"; \
+	fi
+	@echo "✅ Symlink setup complete"
 
-
-setup:
-	@echo "Configuring conda to use conda-forge..."
-	module load conda && \
-	conda config --add channels conda-forge && \
-	conda config --set channel_priority strict
-	@echo "✅ Conda configured"
-
-
-env: bootstrap
+env:
 	@echo "Creating conda environment: $(ENV_NAME)"
+	@echo "Conda prefix: $(CONDA_PREFIX)"
 	module load conda && \
 	$(CONDA) tos accept --override-channels --channel https://repo.anaconda.com/pkgs/main && \
 	$(CONDA) tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r && \
 	$(CONDA) create -y -n $(ENV_NAME) python=$(PYTHON_VERSION) -c conda-forge --solver=classic
 	@echo "Installing Python packages..."
-	bash -c "module load conda  && conda activate $(ENV_NAME) && pip install --no-cache-dir -r requirements.txt"
+	bash -c "module load conda && conda activate $(ENV_NAME) && pip install --no-cache-dir -r requirements.txt"
 	@echo "✅ Environment $(ENV_NAME) created successfully"
-
 
 kernel: bootstrap
 	@echo "🔧 Installing Jupyter kernel: $(KERNEL_DISPLAY)"
@@ -80,23 +79,6 @@ kernel: bootstrap
 	@printf '{\n  "argv": ["$(LAUNCHER)", "-f", "{connection_file}"],\n  "display_name": "$(KERNEL_DISPLAY)",\n  "language": "python"\n}\n' > $(KERNEL_DIR)/kernel.json
 	@echo "✅ Kernel installed in $(KERNEL_DIR)"
 	@echo "➡ Restart Jupyter to see the new kernel"
-
-
-reset:
-	@echo "♻️ Resetting workshop environment"
-	@echo "This will REMOVE:"
-	@echo "  - Conda env: $(ENV_NAME)"
-	@echo "  - Jupyter kernel: $(KERNEL_NAME)"
-	@echo ""
-	@read -p "Continue? [y/N] " ans; \
-	if [ "$$ans" != "y" ]; then echo "Aborted."; exit 1; fi
-
-	@$(MAKE) clean
-	@$(MAKE) env
-	@$(MAKE) kernel
-
-	@echo "✅ Reset complete"
-
 
 clean:
 	module load conda && \
