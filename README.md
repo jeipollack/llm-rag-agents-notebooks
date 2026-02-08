@@ -141,6 +141,25 @@ make help           # Show available commands
 - **vLLM backend** requires compatible GPU architecture
 - Notebooks tested with NVIDIA L40S (48GB)
 
+### For HPC Users with Environment Modules
+
+If your HPC uses environment modules (e.g., Jean-Zay, NERSC), you may need to load conda first:
+```bash
+# Example for Jean-Zay
+module load miniforge/25.9.1
+
+# Then run make commands normally
+make env
+make kernel
+```
+
+Or modify the Makefile's `CONDA` variable:
+```bash
+# In your shell before running make
+export CONDA="module load miniforge/25.9.1 && conda"
+make env
+```
+
 ---
 
 ## 🐛 Troubleshooting
