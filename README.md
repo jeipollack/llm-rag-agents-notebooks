@@ -164,7 +164,7 @@ make help           # Show available commands
 
 Developed by the **SGS AI Agents Team** for Euclid DevWS10.
 
-Licensed under the **MIT License** - see [LICENSE](LICENSE) file for details.
+Licensed under the **MIT License** - see [LICENCE](LICENCE) file for details.
 
 ---
 
