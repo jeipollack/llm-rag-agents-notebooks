@@ -69,16 +69,42 @@ env:
 	bash -c "module load conda && conda activate $(ENV_NAME) && pip install --no-cache-dir -r requirements.txt"
 	@echo "✅ Environment $(ENV_NAME) created successfully"
 
-kernel: bootstrap
+kernel:
 	@echo "🔧 Installing Jupyter kernel: $(KERNEL_DISPLAY)"
 	mkdir -p $(KERNEL_DIR)
-	cp scripts/jupyter_kernel_launcher.sh $(LAUNCHER)
+	
+	# Create launcher with environment variables baked in
+	@echo '#!/bin/bash' > $(LAUNCHER)
+	@echo '# Jupyter kernel launcher for LLM tutorials' >> $(LAUNCHER)
+	@echo '' >> $(LAUNCHER)
+	@echo '# Environment variables' >> $(LAUNCHER)
+	@echo 'export CONDA_PREFIX="$(CONDA_PREFIX)"' >> $(LAUNCHER)
+	@echo 'export MODEL_CACHE_DIR="$(MODEL_CACHE_DIR)"' >> $(LAUNCHER)
+	@echo 'export HF_HOME="$(MODEL_CACHE_DIR)"' >> $(LAUNCHER)
+	@echo 'export HF_HUB_CACHE="$(MODEL_CACHE_DIR)"' >> $(LAUNCHER)
+	@echo '' >> $(LAUNCHER)
+	@echo '# Conda environment' >> $(LAUNCHER)
+	@echo 'ENV_NAME="rag-env"' >> $(LAUNCHER)
+	@echo 'ENV_PYTHON="$(CONDA_PREFIX)/envs/$${ENV_NAME}/bin/python"' >> $(LAUNCHER)
+	@echo '' >> $(LAUNCHER)
+	@echo '# vLLM / GPU safety settings' >> $(LAUNCHER)
+	@echo 'export VLLM_USE_TRITON=0' >> $(LAUNCHER)
+	@echo 'export VLLM_TORCH_COMPILE_LEVEL=0' >> $(LAUNCHER)
+	@echo 'export VLLM_COMPILE_DISABLED=1' >> $(LAUNCHER)
+	@echo 'export VLLM_WORKER_MULTIPROC_METHOD=spawn' >> $(LAUNCHER)
+	@echo 'export CUDA_VISIBLE_DEVICES=0' >> $(LAUNCHER)
+	@echo 'export CUDA_LAUNCH_BLOCKING=1' >> $(LAUNCHER)
+	@echo '' >> $(LAUNCHER)
+	@echo 'unset PYTHONPATH' >> $(LAUNCHER)
+	@echo 'exec "$$ENV_PYTHON" -m ipykernel "$$@"' >> $(LAUNCHER)
+	
 	chmod +x $(LAUNCHER)
 	cp $(LOGO_SRC) $(KERNEL_DIR)/logo-64x64.png || true
 	cp $(LOGO_SRC) $(KERNEL_DIR)/logo-32x32.png || true
 	@printf '{\n  "argv": ["$(LAUNCHER)", "-f", "{connection_file}"],\n  "display_name": "$(KERNEL_DISPLAY)",\n  "language": "python"\n}\n' > $(KERNEL_DIR)/kernel.json
 	@echo "✅ Kernel installed in $(KERNEL_DIR)"
 	@echo "➡ Restart Jupyter to see the new kernel"
+
 
 clean:
 	module load conda && \
